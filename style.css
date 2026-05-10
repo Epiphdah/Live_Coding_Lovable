@@ -1,0 +1,123 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1a1b3a;
+  background: linear-gradient(135deg, #fdfbff 0%, #e8eaff 35%, #f5e7ff 70%, #ffe7f1 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  z-index: 0;
+}
+.hero::before {
+  width: 400px; height: 400px;
+  background: #b4a8ff;
+  top: -120px; left: -120px;
+}
+.hero::after {
+  width: 360px; height: 360px;
+  background: #ffb1d8;
+  bottom: -100px; right: -100px;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 28px;
+  padding: 3.5rem 2.5rem;
+  box-shadow: 0 25px 60px -20px rgba(85, 70, 180, 0.25);
+  animation: fadeUp 0.9s ease both;
+}
+
+.hero__tag {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #6a5cff;
+  margin-bottom: 1rem;
+}
+
+.hero__name {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #5b4bff 0%, #c14bff 60%, #ff5fa8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.hero__subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 500;
+  color: #4a4a6a;
+  margin-bottom: 1.5rem;
+}
+
+.hero__description {
+  font-size: 1.05rem;
+  color: #555573;
+  max-width: 520px;
+  margin: 0 auto 2.25rem;
+}
+
+.hero__btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #6a5cff 0%, #c14bff 100%);
+  border: none;
+  border-radius: 999px;
+  padding: 0.95rem 2.25rem;
+  cursor: pointer;
+  box-shadow: 0 12px 30px -10px rgba(106, 92, 255, 0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.hero__btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 40px -10px rgba(193, 75, 255, 0.6);
+  filter: brightness(1.05);
+}
+
+.hero__btn:active { transform: translateY(-1px) scale(0.99); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 540px) {
+  .hero__content { padding: 2.5rem 1.5rem; border-radius: 22px; }
+}
